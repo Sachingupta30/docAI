@@ -1,0 +1,38 @@
+{% extends 'base.html' %}
+{% load static %}
+
+{% block content %}
+<link rel="stylesheet" href="/static/css/chat.css">
+<script src="/static/js/chat.js"></script>
+
+<div class="card shadow-sm chat-card">
+    <div class="card-header bg-primary text-white">
+        <h5 class="mb-0">💬 Chat with AI</h5>
+    </div>
+
+    <div id="chat-box" class="chat-box p-3">
+        <!-- Messages will load here -->
+    </div>
+
+    <div class="card-footer">
+        <form id="chat-form" class="d-flex align-items-center position-relative">
+            {% csrf_token %}
+
+            <!-- Attach Icon -->
+            <label for="pdfInput" class="attach-icon">
+                <i class="bi bi-paperclip"></i>
+            </label>
+            <input type="file" id="pdfInput" accept="application/pdf" hidden multiple>
+
+            <input id="message-input" type="text" 
+                class="form-control me-2 ps-5"
+                placeholder="Type your message..." 
+                autocomplete="off">
+
+            <button type="submit" class="btn btn-primary px-4">Send</button>
+        </form>
+        <p id="errorMsg" class="text-danger mt-2" style="display:none;"></p>
+    </div>
+</div>
+
+{% endblock %}

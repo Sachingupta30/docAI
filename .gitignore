@@ -1,0 +1,61 @@
+# Python
+__pycache__/
+*.py[cod]
+*$py.class
+
+# Env
+.env
+.env.local
+.env.*.local
+
+# Virtual Environment
+venv/
+env/
+.venv/
+
+# Django stuff
+*.log
+staticfiles/
+static/
+media/
+
+# SQLite database (optional)
+db.sqlite3
+*.sqlite3
+
+# Migrations (optional — keep if you want history)
+# Uncomment if you don’t want migration files:
+# */migrations/*
+# !*/migrations/__init__.py
+
+# IDEs
+.vscode/
+.idea/
+
+# OS files
+.DS_Store
+Thumbs.db
+
+# Python packaging
+build/
+dist/
+*.egg-info/
+
+# Byte-compiled
+*.pyo
+*.pyd
+
+# Coverage/testing
+htmlcov/
+.coverage
+.coverage.*
+.cache
+pytest_cache/
+
+# Node (if using frontend build)
+node_modules/
+npm-debug.log
+yarn-error.log
+
+# Qdrant / Vector DB dumps
+qdrant_storage/

@@ -1,0 +1,111 @@
+<!-- templates/partials/documents.html -->
+<style>
+
+</style>
+
+<div class="d-flex justify-content-between align-items-center mb-4 fade-in">
+    <div>
+        <h2 class="h3 mb-0">Documents</h2>
+    </div>
+    <div class="d-flex gap-2">
+        <button class="btn btn-primary" id="uploadBtn">
+            <i class="fa-solid fa-cloud-arrow-up me-2"></i> Upload PDF
+        </button>
+        <input type="file" id="fileUpload" accept="application/pdf" style="display: none;">
+    </div>
+</div>
+
+<div class="container mt-4">
+    <table id="fileTable" class="table table-bordered table-hover align-middle">
+        <thead class="table-light">
+        <tr>
+            <!-- <th><input type="checkbox" id="selectAll"></th> -->
+            <th>File</th>
+            <th>New Chat</th>
+            <th>Time</th>
+            <th>Menu</th>
+        </tr>
+        </thead>
+        <tbody id="fileTableBody"></tbody>
+    </table>
+</div>
+
+<textarea id="user_docs" style="display: none;">{{ documents }}</textarea>
+
+<script>
+    $(document).ready(function() {
+        console.log("Documents partial loaded.");
+        var docsData = $("#user_docs").text();
+        var documents = JSON.parse(docsData);
+        addRows(documents);
+        // Trigger hidden file input when button is clicked
+        $("#uploadBtn").click(function () {
+            $("#fileUpload").click();
+        });
+
+        $("#fileUpload").change(function () {
+            const file = this.files[0];
+            if (!file) return;
+            let formData = new FormData();
+            formData.append('file', $('#fileUpload')[0].files[0]);
+
+            $.ajax({
+                url: "/upload_doc/",
+                type: "POST",
+                data: formData,
+                contentType: false,
+                processData: false,
+                success: function (res) {
+                    console.log("Uploaded:", res);
+                    addRows([{ name: file.name, time: "just now" }]);
+                },
+                error: function (err) {
+                    console.error(err);
+                }
+            });
+            $("#fileUpload").val("");
+        });
+    });
+
+    function addRows(docsList) {
+        let tbody = document.getElementById("fileTableBody");
+
+        docsList.forEach(doc => {
+
+            let row = document.createElement("tr");
+
+            row.innerHTML = `
+                <td>
+                    <i class="bi bi-file-earmark-pdf text-danger fs-4 me-2"></i>
+                    ${doc.name}
+                </td>
+
+                <td>
+                    <button class="btn btn-outline-primary">
+                        <i class="bi bi-pencil"></i> New Chat
+                    </button>
+                </td>
+
+                <td>
+                    <i class="bi bi-clock"></i> ${doc.time}
+                </td>
+
+                <td>
+                    <div class="dropdown">
+                        <button class="btn btn-light" data-bs-toggle="dropdown">
+                            <i class="bi bi-three-dots-vertical"></i>
+                        </button>
+                        <ul class="dropdown-menu dropdown-menu-end">
+                            <li><a class="dropdown-item">Download</a></li>
+                            <li><a class="dropdown-item">Rename</a></li>
+                            <li><a class="dropdown-item text-danger">Delete</a></li>
+                        </ul>
+                    </div>
+                </td>
+            `;
+
+            tbody.appendChild(row);
+        });
+    }
+
+</script>

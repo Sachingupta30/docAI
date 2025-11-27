@@ -1,0 +1,125 @@
+<!-- templates/partials/chats.html -->
+<style>
+
+</style>
+
+<div class="d-flex justify-content-between align-items-center mb-4 fade-in">
+    <div>
+        <h2 class="h3 mb-0">Chats</h2>
+    </div>
+</div>
+
+<div class="container mt-4">
+    <table id="fileTable" class="table table-bordered table-hover align-middle">
+        <thead class="table-light">
+        <tr>
+            <th>Label</th>
+            <th>Open Chat</th>
+            <th>File name</th>
+            <th>Menu</th>
+        </tr>
+        </thead>
+        <tbody id="chatTableBody"></tbody>
+    </table>
+</div>
+
+<!-- CHAT VIEWER SECTION (Initially hidden) -->
+<div id="chatViewer" style="display:none; height:100vh;">
+    <button class="btn btn-light mb-3" id="backToChats">⬅ all chats</button>
+
+    <div id="pdfHeader" class="d-flex justify-content-between align-items-center">
+        <div>
+            <i class="fa-solid fa-file-pdf text-danger me-1"></i>
+            <span id="pdfName"></span>
+        </div>
+        <button class="btn btn-secondary dropdown-toggle" data-bs-toggle="dropdown">
+            Actions
+        </button>
+    </div>
+
+    <div class="mt-3">
+        <input type="text" class="form-control" id="chatInput"
+               placeholder="Ask any question about your document...">
+    </div>
+</div>
+
+
+<script>
+    $(document).ready(function() {
+        console.log("Chats partial loaded.");
+        let backendDocs = [
+    {
+        label: "Chat about Resume",
+        name: "Resume.pdf",
+        url: "/uploads/Resume.pdf"
+    },
+    {
+        label: "Discussion on Project Plan",
+        name: "Project_Plan.pdf",
+        url: "/uploads/Project_Plan.pdf"
+    }
+];
+        addRows(backendDocs);
+
+        $(document).on("click", ".openChatBtn", function () {
+            const filename = $(this).data("filename");
+            const fileurl = $(this).data("fileurl"); // URL or local path
+
+            $("#pdfName").text(filename);
+            $("#pdfFrame").attr("src", fileurl);  // Load PDF in iframe
+
+            $("#chatListSection").hide();
+            $("#chatViewer").show();
+        });
+
+        $("#backToChats").click(function () {
+            $("#chatViewer").hide();
+            $("#chatListSection").show();
+        });
+        
+    });
+
+    function addRows(chatList) {
+        let tbody = document.getElementById("chatTableBody");
+
+        chatList.forEach(chat => {
+
+            let row = document.createElement("tr");
+
+            row.innerHTML = `
+                <td>
+                    <i class="bi bi-file-earmark-pdf text-danger fs-4 me-2"></i>
+                    ${chat.label}
+                </td>
+
+                <td>
+                    <button class="btn btn-primary openChatBtn"
+                            data-filename="${chat.fileName}"
+                            data-fileurl="${chat.url}">
+                        Open Chat
+                    </button>
+                </td>
+
+                <td>
+                    <i class="bi bi-clock"></i> ${chat.fileName}
+                </td>
+
+                <td>
+                    <div class="dropdown">
+                        <button class="btn btn-light" data-bs-toggle="dropdown">
+                            <i class="bi bi-three-dots-vertical"></i>
+                        </button>
+                        <ul class="dropdown-menu dropdown-menu-end">
+                            <li><a class="dropdown-item">Open Chat</a></li>
+                            <li><a class="dropdown-item">Rename</a></li>
+                            <li><a class="dropdown-item text-danger">Delete</a></li>
+                        </ul>
+                    </div>
+                </td>
+            `;
+
+            tbody.appendChild(row);
+        });
+    }
+
+</script>
