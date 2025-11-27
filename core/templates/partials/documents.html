@@ -1,4 +1,6 @@
 <!-- templates/partials/documents.html -->
+{% load static %}
+<script src="{% static 'js/utils.js' %}"></script>
 <style>
 
 </style>
@@ -96,7 +98,7 @@
                             <i class="bi bi-three-dots-vertical"></i>
                         </button>
                         <ul class="dropdown-menu dropdown-menu-end">
-                            <li><a class="dropdown-item">Download</a></li>
+                            <li><a class="dropdown-item" href="#" onclick="openPDF('${doc.url}')">Open Pdf Viewer</a></li>
                             <li><a class="dropdown-item">Rename</a></li>
                             <li><a class="dropdown-item text-danger">Delete</a></li>
                         </ul>

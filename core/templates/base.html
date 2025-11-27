@@ -22,9 +22,15 @@
     <div id="wrapper">
         <!-- Sidebar -->
         <div id="sidebar-wrapper">
+            <!-- Top Navbar for Toggle Button -->
+            <nav class="navbar navbar-light bg-transparent px-3 py-3">
+                <button class="btn btn-outline-secondary border-0" id="menu-toggle">
+                    <i class="fa-solid fa-bars fs-4"></i>
+                </button>
+            </nav>
             <div class="sidebar-heading">
                 <div class="sidebar-logo"></div>
-                docAnalyzer.ai
+                <span>docAnalyzer.ai</span>
             </div>
 
             <div class="list-group list-group-flush mt-3">
@@ -32,26 +38,26 @@
                 <!-- We use a custom class 'ajax-link' and 'data-url' to target these with jQuery later -->
                 
                 <a href="#" class="list-group-item list-group-item-action ajax-link active-link" data-url="{% url 'documents' %}">
-                    <i class="fa-regular fa-file-lines"></i> Documents
+                    <i class="fa-regular fa-file-lines"></i> <span class="ms-3">Documents</span>
                 </a>
                 
                 <a href="#" class="list-group-item list-group-item-action ajax-link" data-url="{% url 'chats' %}">
-                    <i class="fa-regular fa-comments"></i> Chats
+                    <i class="fa-regular fa-comments"></i> <span class="ms-3">Chats</span>
                 </a>
                 
                 <a href="#" class="list-group-item list-group-item-action ajax-link" data-url="{% url 'notes' %}">
-                    <i class="fa-regular fa-lightbulb"></i> Notes
+                    <i class="fa-regular fa-lightbulb"></i> <span class="ms-3">Notes</span>
                 </a>
 
                 <a href="#" class="list-group-item list-group-item-action mt-5">
-                    <i class="fa-solid fa-life-ring"></i> Help
+                    <i class="fa-solid fa-life-ring"></i> <span class="ms-3">Help</span>
                 </a>
             </div>
 
             <div class="sidebar-footer">
                 <div class="user-profile">
                     <div class="avatar">S</div>
-                    <div>
+                    <div class="user-info">
                         <div style="font-size: 0.9rem; color: white;">Sachin Gupta</div>
                         <div style="font-size: 0.8rem; color: #4cd964;">20 credits</div>
                     </div>
@@ -60,8 +66,22 @@
         </div>
         <!-- /#sidebar-wrapper -->
 
+        <!-- PDF Viewer (Hidden by default) -->
+        <div id="pdf-viewer-wrapper">
+            <div class="pdf-placeholder">
+                <i class="fa-regular fa-file-pdf fa-3x mb-3"></i>
+                <h5>No Document Selected</h5>
+                <p class="small text-muted px-4">Select a document to view it here.</p>
+            </div>
+        </div>
+
         <!-- Page Content -->
         <div id="page-content-wrapper">
+            <nav>
+                <button class="btn btn-outline-danger" id="pdf-toggle" title="Toggle PDF Viewer">
+                    <i class="fa-regular fa-file-pdf me-2"></i>
+                </button>
+            </nav>
             <!-- This is where we inject content via AJAX -->
             <div id="main-content">
                 {% block content %}

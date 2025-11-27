@@ -59,3 +59,5 @@ yarn-error.log
 
 # Qdrant / Vector DB dumps
 qdrant_storage/
+
+doc_ai/settings.py
