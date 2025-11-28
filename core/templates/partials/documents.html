@@ -67,6 +67,15 @@
             });
             $("#fileUpload").val("");
         });
+
+        $(document).on("click", ".chat-link", function (e) {
+            e.preventDefault();
+
+            let url = $(this).data("url");
+
+            loadAjaxContent(url);
+        });
+
     });
 
     function addRows(docsList) {
@@ -83,8 +92,8 @@
                 </td>
 
                 <td>
-                    <button class="btn btn-outline-primary">
-                        <i class="bi bi-pencil"></i> New Chat
+                    <button class="btn btn-outline-primary chat-link" data-url="{% url 'chat_window' %}">
+                        <i class="bi bi-pencil"></i>New Chat
                     </button>
                 </td>
 

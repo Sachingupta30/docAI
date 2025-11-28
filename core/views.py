@@ -24,6 +24,9 @@ def chats(request):
 def notes(request):
     return HttpResponse("<h2>Notes Content Loaded!</h2>")
 
+def chat_window(request):
+    return render(request, 'partials/chat_window.html')
+
 @csrf_exempt
 def chat_page(request):
 	if request.method == "POST":
